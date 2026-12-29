@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+
+# Competition data (the rules prohibit redistributing it)
+/data/
+
+# Model weights and generated submissions
+/models/
+submission*.csv
