@@ -1,0 +1,34 @@
+{
+  "cnn": {
+    "tiles": 32768,
+    "auc": 0.9344,
+    "threshold": 0.5,
+    "accuracy": 0.7603,
+    "sensitivity": 0.532,
+    "specificity": 0.9885,
+    "true_negatives": 16202,
+    "false_positives": 189,
+    "false_negatives": 7665,
+    "true_positives": 8712,
+    "slides": 129,
+    "slides_with_tumor": 49,
+    "slides_missing_under_10_percent": 5,
+    "slides_missing_over_half": 22
+  },
+  "hybrid": {
+    "tiles": 32768,
+    "auc": 0.9493,
+    "threshold": 0.5,
+    "accuracy": 0.8315,
+    "sensitivity": 0.6814,
+    "specificity": 0.9813,
+    "true_negatives": 16085,
+    "false_positives": 306,
+    "false_negatives": 5217,
+    "true_positives": 11160,
+    "slides": 129,
+    "slides_with_tumor": 49,
+    "slides_missing_under_10_percent": 12,
+    "slides_missing_over_half": 10
+  }
+}

@@ -1,0 +1,9 @@
+submitted,model,file,private_auc,public_auc
+2025-08-28,EfficientNetV2S,submission_EfficientNetV2S.csv,0.9477,0.9384
+2025-08-28,EfficientNetV2S + Self-Attention,submission_ViT_Hybrid.csv,0.9610,0.9565
+2025-08-28,EfficientNetV2S + Self-Attention with TTA,submission_TTA.csv,0.9680,0.9647
+2025-08-28,Equal-weight blend,submission_ensemble.csv,0.9655,0.9597
+2025-08-28,Hand-weighted blend,submission_ensemble_weighted.csv,0.9680,0.9633
+2025-08-28,Optuna-weighted blend,submission_optuna_blend.csv,0.9681,0.9643
+2025-02-21,EfficientNetV2S (published weights),submission_EfficientNetV2S.csv,0.9359,0.9374
+2025-02-21,EfficientNetV2S + Self-Attention (published weights),submission_model_vit_hybrid.csv,0.9507,0.9487
