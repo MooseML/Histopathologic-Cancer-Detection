@@ -21,6 +21,15 @@ def test_cosine_rate_falls_to_its_floor():
     assert rates == sorted(rates, reverse=True)
 
 
+def test_keras_applies_the_cosine_rate(tiny_cnn):
+    tiny_cnn.compile(optimizer=keras.optimizers.SGD(1e-4), loss='binary_crossentropy')
+    schedule = train.cosine_schedule(15)
+    schedule.set_model(tiny_cnn)
+    for epoch in range(15):
+        schedule.on_epoch_begin(epoch)
+        assert float(tiny_cnn.optimizer.learning_rate) == pytest.approx(train.cosine_rate(epoch, 15))
+
+
 def test_unfreezing_the_whole_backbone_keeps_batch_norm_frozen(tiny_cnn):
     train.set_trainable(tiny_cnn.layers, None)
     frozen = [layer for layer in tiny_cnn.layers if not layer.trainable]
