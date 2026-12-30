@@ -48,6 +48,11 @@ def cosine_rate(epoch, epochs, start=HYBRID_LR, floor=HYBRID_LR / 20):
     return max(start * 0.5 * (1 + math.cos(math.pi * epoch / epochs)), floor)
 
 
+def cosine_schedule(epochs):
+    """Keras calls the function with the epoch and the current rate, which isn't needed here"""
+    return keras.callbacks.LearningRateScheduler(lambda epoch, _: cosine_rate(epoch, epochs))
+
+
 def train_cnn(train_ds, val_ds, epochs=CNN_EPOCHS, weights='imagenet'):
     """Fine-tune the whole network with SGD and a one-cycle learning rate"""
     model = build_cnn(weights)
@@ -86,7 +91,7 @@ def train_hybrid(cnn, train_ds, val_ds, best_weights, max_epochs=None):
                                                    restore_best_weights=True)]
         if unfrozen is None:
             callbacks += [
-                keras.callbacks.LearningRateScheduler(lambda epoch, epochs=epochs: cosine_rate(epoch, epochs)),
+                cosine_schedule(epochs),
                 keras.callbacks.ModelCheckpoint(str(best_weights), monitor='val_bce', mode='min', save_best_only=True,
                                                 save_weights_only=True)]
         else:
